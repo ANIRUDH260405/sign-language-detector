@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Language Detection</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header>
+    <h1>SIGN<span>LANG</span> AI</h1>
+    <p class="subtitle">Real-Time Gesture Recognition System</p>
+  </header>
+
+  <main>
+    <div class="video-panel">
+      <div class="panel-label">LIVE FEED</div>
+      <img src="{{ url_for('video_feed') }}" id="video">
+      <div class="scan-line"></div>
+    </div>
+
+    <div class="result-panel">
+      <div class="panel-label">DETECTED GESTURE</div>
+      <div id="gesture-text">—</div>
+      <div class="confidence-wrap">
+        <div class="confidence-label">CONFIDENCE</div>
+        <div class="confidence-bar-bg">
+          <div class="confidence-bar-fill" id="confidence-fill"></div>
+        </div>
+        <div id="confidence-value">0%</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

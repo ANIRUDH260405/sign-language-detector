@@ -1,0 +1,135 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #05070a;
+  color: #e8f6ff;
+  font-family: 'Rajdhani', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.bg-grid {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    linear-gradient(rgba(0, 255, 200, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 200, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: -1;
+}
+
+header { text-align: center; padding: 40px 20px 20px; }
+
+header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.5rem;
+  letter-spacing: 4px;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(0, 255, 200, 0.6);
+}
+
+header h1 span { color: #00ffc8; }
+
+.subtitle {
+  margin-top: 8px;
+  color: #6fb8b0;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 30px;
+}
+
+.video-panel, .result-panel {
+  background: rgba(10, 16, 22, 0.7);
+  border: 1px solid rgba(0, 255, 200, 0.25);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 0 30px rgba(0, 255, 200, 0.08);
+  backdrop-filter: blur(6px);
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  color: #00ffc8;
+  margin-bottom: 14px;
+}
+
+.video-panel { width: 640px; }
+.video-panel img { width: 100%; border-radius: 8px; display: block; }
+
+.scan-line {
+  position: absolute;
+  left: 20px; right: 20px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00ffc8, transparent);
+  animation: scan 3s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes scan {
+  0% { top: 50px; }
+  50% { top: 90%; }
+  100% { top: 50px; }
+}
+
+.result-panel {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#gesture-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #00ffc8;
+  text-shadow: 0 0 20px rgba(0, 255, 200, 0.7);
+  margin: 30px 0;
+  min-height: 50px;
+  transition: 0.2s;
+}
+
+.confidence-wrap { width: 100%; }
+
+.confidence-label {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: #6fb8b0;
+  margin-bottom: 8px;
+}
+
+.confidence-bar-bg {
+  width: 100%;
+  height: 10px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.confidence-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00ffc8, #00a8ff);
+  transition: width 0.3s ease;
+}
+
+#confidence-value {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: #cfeff0;
+}
